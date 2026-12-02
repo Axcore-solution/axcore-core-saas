@@ -3,6 +3,7 @@
 namespace Axcore\CoreSaas\Http\Middleware;
 
 use Axcore\CoreSaas\Support\Currencies;
+use Axcore\CoreSaas\Support\Geo;
 use Axcore\CoreSaas\Support\Locales;
 use Carbon\Carbon;
 use Closure;
@@ -10,7 +11,7 @@ use Illuminate\Http\Request;
 
 /**
  * Picks the interface language: ?lang= > cookie > signed-in user's gym/clinic setting > browser > en_US.
- * Also exposes the landing-page display currency (?cur= > cookie > default for the language) as
+ * Also exposes the landing-page display currency (?cur= > cookie > visitor's country > default for the language) as
  * the request attribute "display_currency".
  */
 class SetLocale
@@ -36,7 +37,9 @@ class SetLocale
         if (! is_string($cur) || ! Currencies::valid($cur)) {
             $cur = $request->cookie('cur');
         }
-        $request->attributes->set('display_currency', is_string($cur) && Currencies::valid($cur) ? strtoupper($cur) : Locales::defaultCurrency($locale));
+        $country = Geo::country($request);
+        $request->attributes->set('country', $country);
+        $request->attributes->set('display_currency', is_string($cur) && Currencies::valid($cur) ? strtoupper($cur) : ($country ? Geo::currencyFor($country) : Locales::defaultCurrency($locale)));
 
         $response = $next($request);
 
