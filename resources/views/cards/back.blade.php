@@ -13,10 +13,10 @@
   </div>
 
   <div class="abs meta">
-    <div class="lbl">Member</div>
+    <div class="lbl">{{ $card['holder_label'] }}</div>
     <div class="val">{{ $card['holder_name'] }}</div>
     @if ($card['since'] !== '')
-      <div class="lbl">Member since</div>
+      <div class="lbl">{{ $card['since_label'] }}</div>
       <div class="val">{{ $card['since'] }}</div>
     @endif
   </div>

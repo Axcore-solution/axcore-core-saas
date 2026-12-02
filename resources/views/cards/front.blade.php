@@ -23,7 +23,7 @@
   <table class="abs info">
     <tr>
       <td style="width:26mm">
-        <div class="lbl">Member ID</div>
+        <div class="lbl">{{ $card['id_label'] }}</div>
         <div class="val">{{ $card['code'] }}</div>
       </td>
       <td>

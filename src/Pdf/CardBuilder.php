@@ -54,6 +54,9 @@ class CardBuilder
                 'valid_value' => '',
                 'since' => '',
                 'card_title' => 'Membership Card',
+                'id_label' => 'Member ID',
+                'holder_label' => 'Member',
+                'since_label' => 'Member since',
                 'lost_card_instructions' => 'If found, please return to '.$organization->name.'.',
                 'terms' => 'This card is personal and non-transferable. It remains the property of '
                     .$organization->name.' and must be shown on every visit. Please report a lost card right away.',
