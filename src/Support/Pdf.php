@@ -30,7 +30,6 @@ final class Pdf
                 'isRemoteEnabled' => false,
                 'isFontSubsettingEnabled' => true,
                 'defaultFont' => 'Poppins',
-                'dpi' => 144,
             ]);
     }
 
@@ -48,7 +47,7 @@ final class Pdf
             $font = $metrics->getFont('Poppins') ?? $metrics->getFont('helvetica');
             $size = 7;
             $width = $metrics->getTextWidth('Page 00 of 00', $font, $size);
-            $canvas->page_text($canvas->get_width() - 34 - $width, $canvas->get_height() - 26, 'Page {PAGE_NUM} of {PAGE_COUNT}', $font, $size, [0.45, 0.47, 0.55]);
+            $canvas->page_text($canvas->get_width() - 45.35 - $width, $canvas->get_height() - 44, 'Page {PAGE_NUM} of {PAGE_COUNT}', $font, $size, [0.45, 0.47, 0.55]);
         }
 
         return new Response($dompdf->output(), 200, [

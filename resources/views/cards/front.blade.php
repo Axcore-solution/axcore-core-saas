@@ -14,7 +14,7 @@
   @endif
 
   <div class="abs identity">
-    <div class="name" style="font-size:{{ $nameSize }}pt">{{ $card['holder_name'] }}</div>
+    <div class="name" style="font-size:{{ $nameSize }}pt;line-height:{{ round($nameSize * 1.18, 1) }}pt">{{ $card['holder_name'] }}</div>
     @if ($card['subtitle'] !== '')
       <div class="sub" style="color:{{ $accent }}">{{ $card['subtitle'] }}</div>
     @endif
