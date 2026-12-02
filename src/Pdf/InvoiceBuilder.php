@@ -3,25 +3,26 @@
 namespace Axcore\CoreSaas\Pdf;
 
 use Axcore\CoreSaas\Models\Organization;
-use Barryvdh\DomPDF\Facade\Pdf;
+use Axcore\CoreSaas\Support\Pdf;
 use Barryvdh\DomPDF\PDF as PdfInstance;
 
 /**
- * Branded invoice PDF, pulling the org's own name/address/currency from Organization settings.
- * Product apps call this with their own line items; the Blade template and branding are shared.
+ * Branded invoice. $data: invoice_number, issued_on, billed_to, billed_to_lines[],
+ * lines[] (description, amount), status ('Paid' | 'Due'), notes.
  */
 class InvoiceBuilder
 {
     public function build(Organization $organization, array $data): PdfInstance
     {
-        return Pdf::loadView('core-saas::pdf.invoice', [
-            'organization' => $organization,
+        return Pdf::make('core-saas::pdf.invoice', Pdf::brandData($organization) + [
             'invoiceNumber' => $data['invoice_number'],
             'issuedOn' => $data['issued_on'],
             'billedTo' => $data['billed_to'],
-            'lines' => $data['lines'], // [['description' => ..., 'amount' => 12.50], ...]
-            'total' => collect($data['lines'])->sum('amount'),
-            'footer' => config('core-saas.branding.footer'),
+            'billedToLines' => array_values(array_filter($data['billed_to_lines'] ?? [])),
+            'lines' => $data['lines'],
+            'total' => (float) collect($data['lines'])->sum('amount'),
+            'status' => $data['status'] ?? 'Paid',
+            'notes' => $data['notes'] ?? null,
         ]);
     }
 }

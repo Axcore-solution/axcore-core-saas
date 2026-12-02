@@ -20,18 +20,18 @@
 .axc-front .qr{left:58.9mm;top:17.6mm;background:#ffffff;border-radius:1.4mm;padding:1.1mm}
 .axc-front .qr img{display:block;width:19.5mm;height:19.5mm}
 .axc-front .scan{left:58.9mm;top:40.7mm;width:21.7mm;text-align:center;font-size:4.4pt;font-weight:500;letter-spacing:.15mm;color:rgba(255,255,255,.75)}
-.axc-front .powered{left:40.6mm;top:49.7mm;width:40mm;text-align:right;font-size:4.1pt;color:rgba(255,255,255,.5)}
+.axc-front .powered{left:5mm;top:49.8mm;width:40mm;font-size:4.1pt;color:rgba(255,255,255,.5)}
 
 .axc-back{color:#10142a;background:#f6f7fb}
 .axc-back .band-name{left:5mm;top:3.2mm;width:48mm;font-size:7.6pt;font-weight:600;color:#ffffff}
 .axc-back .band-id{left:50.6mm;top:3.7mm;width:30mm;text-align:right;font-size:5.4pt;font-weight:500;letter-spacing:.2mm;color:rgba(255,255,255,.88)}
 .axc-back .lbl{color:#6b7186}
-.axc-back .return{left:5mm;top:14.8mm;width:46mm}
-.axc-back .org{margin-top:.7mm;font-size:7.2pt;font-weight:600;color:#10142a}
-.axc-back .line{margin-top:.35mm;font-size:5.7pt;color:#3d4460;line-height:1.35}
-.axc-back .meta{left:53.6mm;top:14.8mm;width:27mm;text-align:right}
-.axc-back .meta .val{margin:.4mm 0 1.3mm;font-size:6.1pt;font-weight:600;color:#10142a}
-.axc-back .terms{left:5mm;top:33.6mm;width:75.6mm;font-size:4.7pt;color:#5a6078;line-height:1.4}
-.axc-back .sig{left:5mm;top:41.7mm;width:44mm;height:6.6mm;background:#ffffff;border:.25mm solid #d5d9e6;border-radius:1mm}
-.axc-back .sig-lbl{left:1.6mm;top:4.5mm;font-size:4pt;color:#9aa0b4}
+.axc-back .return{left:5mm;top:14.6mm;width:47mm}
+.axc-back .org{margin-top:.6mm;font-size:7.2pt;font-weight:600;color:#10142a}
+.axc-back .line{margin-top:.2mm;font-size:5.4pt;color:#3d4460;line-height:1.3}
+.axc-back .meta{left:53.6mm;top:14.6mm;width:27mm;text-align:right}
+.axc-back .meta .val{margin:.3mm 0 1.2mm;font-size:6.1pt;font-weight:600;color:#10142a}
+.axc-back .terms{left:5mm;top:31.4mm;width:75.6mm;font-size:4.7pt;color:#5a6078;line-height:1.4}
+.axc-back .sig{left:5mm;top:39.4mm;width:44mm;height:6.6mm;background:#ffffff;border:.25mm solid #d5d9e6;border-radius:1mm}
+.axc-back .sig-lbl{left:1.6mm;top:.9mm;font-size:4pt;color:#9aa0b4}
 .axc-back .powered{left:0;top:50.3mm;width:85.6mm;text-align:center;font-size:4.1pt;color:#8b91a7}

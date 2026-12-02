@@ -30,12 +30,15 @@ class CardBuilder
         $name = trim((string) ($data['holder_name'] ?? ''));
         $length = mb_strlen($name);
 
-        $contact = array_values(array_filter([$organization->address, $organization->phone, $organization->billing_email]));
+        $contact = array_values(array_filter([
+            $organization->address,
+            implode('  ·  ', array_filter([$organization->phone, $organization->billing_email])),
+        ]));
 
         return [
             'org' => $organization,
             'logo' => $organization->logoDataUri(),
-            'logoBox' => $this->logoBox($organization->logoFile(), 26, 8.2),
+            'logoBox' => Pdf::fit($organization->logoFile(), 26, 8.2),
             'primary' => $primary,
             'accent' => $accent,
             'frontBg' => Pdf::dataUri(CardBackground::front($primary, $accent)),
@@ -62,19 +65,5 @@ class CardBuilder
     public function build(Organization $organization, array $data): PdfInstance
     {
         return Pdf::make('core-saas::pdf.card', $this->viewData($organization, $data), [0, 0, 242.65, 153.0]);
-    }
-
-    /** Fits the logo inside a box (mm) keeping its aspect ratio, so dompdf never has to guess. */
-    private function logoBox(?string $file, float $maxW, float $maxH): array
-    {
-        $size = $file ? @getimagesize($file) : false;
-
-        if (! $size || ! $size[0] || ! $size[1]) {
-            return ['w' => $maxW, 'h' => $maxH];
-        }
-
-        $scale = min($maxW / $size[0], $maxH / $size[1]);
-
-        return ['w' => round($size[0] * $scale, 2), 'h' => round($size[1] * $scale, 2)];
     }
 }
