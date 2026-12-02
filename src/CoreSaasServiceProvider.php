@@ -33,12 +33,15 @@ class CoreSaasServiceProvider extends ServiceProvider
         $router->aliasMiddleware('subscription.active', EnsureSubscriptionActive::class);
 
         if ($this->app->runningInConsole()) {
+            $this->commands([\Axcore\CoreSaas\Console\GeoUpdate::class]);
             $this->app->booted(function () {
                 $this->app->make(\Illuminate\Console\Scheduling\Schedule::class)
                     ->call(fn () => app(LicenseReporter::class)->reportAll())
                     ->hourly()
                     ->name('core-saas:license-report')
                     ->withoutOverlapping();
+                $this->app->make(\Illuminate\Console\Scheduling\Schedule::class)
+                    ->command('core:geo-update')->monthlyOn(3, '04:00')->name('core-saas:geo-update')->withoutOverlapping();
             });
         }
     }
