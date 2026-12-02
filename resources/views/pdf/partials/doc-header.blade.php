@@ -12,8 +12,6 @@
     <td style="width:55%">
       @if ($logo)
         <img src="{{ $logo }}" style="width:{{ $logoBox['w'] }}mm;height:{{ $logoBox['h'] }}mm" alt="">
-      @else
-        <span class="mono">{{ $org->initials() }}</span>
       @endif
       <div class="head-org">{{ $org->name }}</div>
       <div class="head-meta">
