@@ -3,7 +3,7 @@
   <table><tr>
     <td><b>{{ $org->name }}</b>@if ($org->address) &nbsp;·&nbsp; {{ $org->address }}@endif</td>
   </tr><tr>
-    <td class="faint">Generated with {{ $productName }} &nbsp;·&nbsp; Powered by Axcore Solutions &nbsp;·&nbsp; axcore.org</td>
+    <td class="faint">{{ __('core-saas::pdf.generated_with', ['product' => $productName]) }} &nbsp;·&nbsp; {{ __('core-saas::pdf.powered_by', ['brand' => 'Axcore Solutions']) }} &nbsp;·&nbsp; axcore.org</td>
   </tr></table>
 </div>
 

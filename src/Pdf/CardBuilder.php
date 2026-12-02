@@ -50,18 +50,17 @@ class CardBuilder
                 'holder_name' => $name,
                 'code' => '',
                 'subtitle' => '',
-                'valid_label' => 'Member since',
+                'valid_label' => __('core-saas::card.valid_label'),
                 'valid_value' => '',
                 'since' => '',
-                'card_title' => 'Membership Card',
-                'id_label' => 'Member ID',
-                'holder_label' => 'Member',
-                'since_label' => 'Member since',
-                'lost_card_instructions' => 'If found, please return to '.$organization->name.'.',
-                'terms' => 'This card is personal and non-transferable. It remains the property of '
-                    .$organization->name.' and must be shown on every visit. Please report a lost card right away.',
+                'card_title' => __('core-saas::card.card_title'),
+                'id_label' => __('core-saas::card.id_label'),
+                'holder_label' => __('core-saas::card.holder_label'),
+                'since_label' => __('core-saas::card.since_label'),
+                'lost_card_instructions' => __('core-saas::card.lost_card', ['org' => $organization->name]),
+                'terms' => __('core-saas::card.terms', ['org' => $organization->name]),
             ], array_filter($data, fn ($v) => $v !== null && $v !== '')),
-            'powered' => 'Powered by Axcore Solutions · axcore.org',
+            'powered' => __('core-saas::pdf.powered_by', ['brand' => 'Axcore Solutions · axcore.org']),
         ];
     }
 

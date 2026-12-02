@@ -9,7 +9,7 @@
 <body>
 @include('core-saas::pdf.partials.doc-header', [
   'docTitle' => $title,
-  'docLines' => array_filter([$subtitle, 'Generated '.$generatedAt->format('M j, Y · g:i A')]),
+  'docLines' => array_filter([$subtitle, __('core-saas::pdf.generated', ['date' => \Axcore\CoreSaas\Support\Pdf::date($generatedAt, true)])]),
 ])
 
 @if (count($summary))
@@ -44,7 +44,7 @@
           @endforeach
         </tr>
       @empty
-        <tr><td class="empty" colspan="{{ count($section['columns']) }}">{{ $section['empty'] ?? 'Nothing to show for this period.' }}</td></tr>
+        <tr><td class="empty" colspan="{{ count($section['columns']) }}">{{ $section['empty'] ?? __('core-saas::pdf.empty') }}</td></tr>
       @endforelse
     </tbody>
   </table>

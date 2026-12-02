@@ -46,8 +46,8 @@ final class Pdf
             $metrics = $dompdf->getFontMetrics();
             $font = $metrics->getFont('Poppins') ?? $metrics->getFont('helvetica');
             $size = 7;
-            $width = $metrics->getTextWidth('Page 00 of 00', $font, $size);
-            $canvas->page_text($canvas->get_width() - 45.35 - $width, $canvas->get_height() - 44, 'Page {PAGE_NUM} of {PAGE_COUNT}', $font, $size, [0.45, 0.47, 0.55]);
+            $width = $metrics->getTextWidth(__('core-saas::pdf.page_of', ['current' => '00', 'total' => '00']), $font, $size);
+            $canvas->page_text($canvas->get_width() - 45.35 - $width, $canvas->get_height() - 44, __('core-saas::pdf.page_of', ['current' => '{PAGE_NUM}', 'total' => '{PAGE_COUNT}']), $font, $size, [0.45, 0.47, 0.55]);
         }
 
         return new Response($dompdf->output(), 200, [
@@ -91,6 +91,14 @@ final class Pdf
     public static function money(float $amount, string $currency = 'USD'): string
     {
         return Currencies::format($amount, $currency, null, true);
+    }
+
+    /** Date (optionally with time) in the app locale: en_US "Jun 27, 2026", en_GB "27 Jun 2026", de "27.06.2026"... */
+    public static function date(mixed $value, bool $withTime = false): string
+    {
+        return \Illuminate\Support\Carbon::parse($value)
+            ->locale(Locales::base())
+            ->translatedFormat(__($withTime ? 'core-saas::pdf.datetime_format' : 'core-saas::pdf.date_format'));
     }
 
     public static function dataUri(?string $absolutePath): ?string

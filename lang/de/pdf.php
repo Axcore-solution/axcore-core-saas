@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'invoice' => 'Rechnung',
+    'number_short' => 'Nr. :number',
+    'issued' => 'Ausgestellt am :date',
+    'billed_to' => 'Rechnungsempfänger',
+    'invoice_no' => 'Rechnungsnr.',
+    'date' => 'Datum',
+    'amount' => 'Betrag',
+    'description' => 'Beschreibung',
+    'subtotal' => 'Zwischensumme',
+    'paid' => 'Bezahlt',
+    'balance_due' => 'Offener Betrag',
+    'thanks' => 'Vielen Dank, dass Sie sich für :org entschieden haben.',
+    'status_paid' => 'Bezahlt',
+    'status_due' => 'Offen',
+    'generated' => 'Erstellt am :date',
+    'empty' => 'Für diesen Zeitraum gibt es nichts anzuzeigen.',
+    'generated_with' => 'Erstellt mit :product',
+    'powered_by' => 'Bereitgestellt von :brand',
+    'page_of' => 'Seite :current von :total',
+    'date_format' => 'd.m.Y',
+    'datetime_format' => 'd.m.Y · H:i',
+];

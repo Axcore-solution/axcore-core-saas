@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'invoice' => 'Invoice',
+    'number_short' => 'No. :number',
+    'issued' => 'Issued :date',
+    'billed_to' => 'Billed to',
+    'invoice_no' => 'Invoice no.',
+    'date' => 'Date',
+    'amount' => 'Amount',
+    'description' => 'Description',
+    'subtotal' => 'Subtotal',
+    'paid' => 'Paid',
+    'balance_due' => 'Balance due',
+    'thanks' => 'Thank you for choosing :org.',
+    'status_paid' => 'Paid',
+    'status_due' => 'Due',
+    'generated' => 'Generated :date',
+    'empty' => 'Nothing to show for this period.',
+    'generated_with' => 'Generated with :product',
+    'powered_by' => 'Powered by :brand',
+    'page_of' => 'Page :current of :total',
+    'date_format' => 'j M Y',
+    'datetime_format' => 'j M Y · H:i',
+];

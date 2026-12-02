@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'invoice' => 'Fattura',
+    'number_short' => 'N. :number',
+    'issued' => 'Emessa il :date',
+    'billed_to' => 'Fatturato a',
+    'invoice_no' => 'N. fattura',
+    'date' => 'Data',
+    'amount' => 'Importo',
+    'description' => 'Descrizione',
+    'subtotal' => 'Subtotale',
+    'paid' => 'Pagato',
+    'balance_due' => 'Saldo da pagare',
+    'thanks' => 'Grazie per aver scelto :org.',
+    'status_paid' => 'Pagata',
+    'status_due' => 'Da pagare',
+    'generated' => 'Generato il :date',
+    'empty' => 'Nessun dato da mostrare per questo periodo.',
+    'generated_with' => 'Generato con :product',
+    'powered_by' => 'Realizzato da :brand',
+    'page_of' => 'Pagina :current di :total',
+    'date_format' => 'j M Y',
+    'datetime_format' => 'j M Y · H:i',
+];

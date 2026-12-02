@@ -4,7 +4,7 @@
   $product = ucfirst((string) config('core-saas.product', 'Axcore'));
 @endphp
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ \Axcore\CoreSaas\Support\Locales::htmlLang() }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,7 +33,7 @@
           <td style="padding:16px 30px;background:#f8f9fc;border-top:1px solid #eceef5;font-size:12px;line-height:1.6;color:#8a90a6">
             {{ $organization->name }}@if ($organization->address) &middot; {{ $organization->address }}@endif
             @if ($organization->phone)<br>{{ $organization->phone }}@endif
-            <br>Sent with {{ $product }} &middot; Powered by <a href="https://axcore.org" style="color:#8a90a6">Axcore Solutions</a>
+            <br>{!! __('core-saas::mail.sent_with', ['product' => e($product), 'link' => '<a href="https://axcore.org" style="color:#8a90a6">Axcore Solutions</a>']) !!}
           </td>
         </tr>
       </table>

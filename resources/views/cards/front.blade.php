@@ -34,8 +34,8 @@
   </table>
 
   @if ($qr)
-    <div class="abs qr"><img src="{{ $qr }}" alt="QR code"></div>
-    <div class="abs scan">Scan to verify</div>
+    <div class="abs qr"><img src="{{ $qr }}" alt="{{ __('core-saas::card.qr_alt') }}"></div>
+    <div class="abs scan">{{ __('core-saas::card.scan_to_verify') }}</div>
   @endif
 
   <div class="abs powered">{{ $powered }}</div>

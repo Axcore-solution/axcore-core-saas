@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ \Axcore\CoreSaas\Support\Locales::htmlLang() }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -54,8 +54,8 @@ tr:nth-child(even) td{background:#fafbfd}
 <div class="bar">
   <b>{{ $title }}</b>
   <div>
-    <button class="c" type="button" onclick="history.length > 1 ? history.back() : window.close()">Close</button>
-    <button class="p" type="button" onclick="window.print()">Print</button>
+    <button class="c" type="button" onclick="history.length > 1 ? history.back() : window.close()">{{ __('core-saas::export.close') }}</button>
+    <button class="p" type="button" onclick="window.print()">{{ __('core-saas::export.print') }}</button>
   </div>
 </div>
 <div class="sheet">
@@ -72,7 +72,7 @@ tr:nth-child(even) td{background:#fafbfd}
     <div>
       <div class="title">{{ $title }}</div>
       @if ($subtitle)<div class="sub">{{ $subtitle }}</div>@endif
-      <div class="sub">Generated {{ $generatedAt->format('M j, Y · g:i A') }}</div>
+      <div class="sub">{{ __('core-saas::pdf.generated', ['date' => \Axcore\CoreSaas\Support\Pdf::date($generatedAt, true)]) }}</div>
     </div>
   </div>
 
@@ -100,7 +100,7 @@ tr:nth-child(even) td{background:#fafbfd}
             @endforeach
           </tr>
         @empty
-          <tr><td class="empty" colspan="{{ count($section['columns']) }}">{{ $section['empty'] ?? 'Nothing to show for this period.' }}</td></tr>
+          <tr><td class="empty" colspan="{{ count($section['columns']) }}">{{ $section['empty'] ?? __('core-saas::pdf.empty') }}</td></tr>
         @endforelse
       </tbody>
     </table>
@@ -108,7 +108,7 @@ tr:nth-child(even) td{background:#fafbfd}
 
   <div class="foot">
     <span>{{ $org->name }}</span>
-    <span>Generated with {{ $productName }} · Powered by <a href="https://axcore.org" target="_blank" rel="noopener">Axcore Solutions · axcore.org</a></span>
+    <span>{!! __('core-saas::export.generated_with_powered', ['product' => e($productName), 'link' => '<a href="https://axcore.org" target="_blank" rel="noopener">Axcore Solutions · axcore.org</a>']) !!}</span>
   </div>
 </div>
 <script>
