@@ -7,9 +7,9 @@
   <div class="abs return">
     <div class="lbl">If found, please return to</div>
     <div class="org">{{ $org->name }}</div>
-    @foreach ($contact as $line)
-      <div class="line">{{ $line }}</div>
-    @endforeach
+    @if (count($contact))
+      <div class="line">{!! implode('<br>', array_map('e', $contact)) !!}</div>
+    @endif
   </div>
 
   <div class="abs meta">
