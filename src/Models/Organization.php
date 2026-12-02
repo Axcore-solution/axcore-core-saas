@@ -14,7 +14,7 @@ class Organization extends Model
     public const DEFAULT_BRAND = '#382dd7';
 
     protected $fillable = [
-        'name', 'slug', 'logo_path', 'brand_color', 'billing_email', 'address', 'phone', 'currency',
+        'name', 'slug', 'logo_path', 'brand_color', 'billing_email', 'address', 'phone', 'currency', 'locale',
     ];
 
     public function subscriptions(): HasMany

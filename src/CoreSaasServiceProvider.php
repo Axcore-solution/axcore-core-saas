@@ -20,12 +20,15 @@ class CoreSaasServiceProvider extends ServiceProvider
     {
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'core-saas');
+        $this->loadTranslationsFrom(__DIR__.'/../lang', 'core-saas');
         $this->loadRoutesFrom(__DIR__.'/../routes/webhooks.php');
+        $this->loadRoutesFrom(__DIR__.'/../routes/locale.php');
 
         $this->publishes([
             __DIR__.'/../config/core-saas.php' => config_path('core-saas.php'),
         ], 'core-saas-config');
 
+        $router->aliasMiddleware('locale', \Axcore\CoreSaas\Http\Middleware\SetLocale::class);
         $router->aliasMiddleware('tenant', ResolveTenant::class);
         $router->aliasMiddleware('subscription.active', EnsureSubscriptionActive::class);
 

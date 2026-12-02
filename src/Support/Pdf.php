@@ -90,9 +90,7 @@ final class Pdf
 
     public static function money(float $amount, string $currency = 'USD'): string
     {
-        $symbol = ['USD' => '$', 'EUR' => '€', 'GBP' => '£'][strtoupper($currency)] ?? strtoupper($currency).' ';
-
-        return ($amount < 0 ? '-' : '').$symbol.number_format(abs($amount), 2);
+        return Currencies::format($amount, $currency, null, true);
     }
 
     public static function dataUri(?string $absolutePath): ?string
