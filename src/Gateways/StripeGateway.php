@@ -22,8 +22,8 @@ class StripeGateway implements GatewayContract
 {
     public const BASE = 'https://api.stripe.com';
 
-    /** PKR is not available for Stripe charges. All supported currencies use 2-decimal minor units (x100). */
-    public const CURRENCIES = ['USD', 'EUR', 'GBP', 'INR'];
+    /** Online payments are offered in USD, EUR and GBP only (not PKR/INR). All supported currencies use 2-decimal minor units (x100). */
+    public const CURRENCIES = ['USD', 'EUR', 'GBP'];
 
     public function __construct(protected GatewayRecord $record)
     {
