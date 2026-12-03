@@ -3,6 +3,7 @@
 namespace Axcore\CoreSaas\Services;
 
 use Axcore\CoreSaas\Models\Organization;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -15,6 +16,43 @@ use Illuminate\Support\Facades\Log;
  */
 class LicenseReporter
 {
+    /** @var (callable(Organization): array<string,int|float>)|null */
+    private static $metricsResolver = null;
+
+    /** Products register their own usage numbers (members, patients...) for the dashboard. */
+    public static function metricsUsing(callable $resolver): void
+    {
+        self::$metricsResolver = $resolver;
+    }
+
+    /** Who owns the account, when they started, how big it is, when anyone last used it. */
+    private function profile(Organization $org): array
+    {
+        $users = DB::table('users')->where('organization_id', $org->id)->orderBy('id')->get(['id', 'name', 'email']);
+        $owner = $users->first();
+        $lastActive = null;
+        try {
+            $ts = $users->isEmpty() ? null : DB::table('sessions')->whereIn('user_id', $users->pluck('id'))->max('last_activity');
+            $lastActive = $ts ? date('c', (int) $ts) : null;
+        } catch (\Throwable) {
+        }
+        $metrics = [];
+        try {
+            $metrics = self::$metricsResolver ? (self::$metricsResolver)($org) : [];
+        } catch (\Throwable $e) {
+            Log::warning('LicenseReporter: metrics failed: '.$e->getMessage());
+        }
+
+        return [
+            'owner_name' => $owner->name ?? null,
+            'owner_email' => $org->billing_email ?: ($owner->email ?? null),
+            'login_email' => $owner->email ?? null,
+            'users_count' => $users->count(),
+            'last_active_at' => $lastActive,
+            'metrics' => $metrics,
+        ];
+    }
+
     public function reportAll(): void
     {
         $url = rtrim(config('core-saas.license_server.url'), '/').'/api/report';
@@ -36,7 +74,7 @@ class LicenseReporter
                 'trial_ends_at' => $org->activeSubscription?->trial_ends_at,
                 'renews_at' => $org->activeSubscription?->renews_at,
                 'created_at' => $org->created_at,
-            ])->values()->all(),
+            ] + $this->profile($org))->values()->all(),
         ];
 
         $body = json_encode($payload);
