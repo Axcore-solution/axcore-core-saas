@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
 /**
+ * @deprecated Subscriptions are billed through the central billing hub now; use LicenseBilling. Kept for
+ * reference only, nothing in the apps calls it anymore.
+ *
  * Thin wrapper around PayPal's Subscriptions REST API (v1/billing/subscriptions) and
  * webhook-signature verification. One PayPal "product" + two billing plans (monthly/yearly,
  * $29 / $299) are created once in the PayPal dashboard per Axcore product; their plan IDs go

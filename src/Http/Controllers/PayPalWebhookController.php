@@ -9,6 +9,9 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Log;
 
 /**
+ * @deprecated Replaced by LicenseBillingWebhookController (/webhooks/license-billing); kept only so the
+ * old route does not 404.
+ *
  * Handles PayPal's subscription-lifecycle webhook events. Verifies the signature via
  * PayPalSubscriptionService before touching anything, then updates the matching
  * PlanSubscription row by its paypal_subscription_id.

@@ -25,7 +25,7 @@ class Organization extends Model
     public function activeSubscription(): HasOne
     {
         return $this->hasOne(PlanSubscription::class)
-            ->whereIn('status', ['trialing', 'active'])
+            ->whereIn('status', ['trialing', 'active', 'past_due', 'cancelled'])
             ->latestOfMany();
     }
 
@@ -42,6 +42,14 @@ class Organization extends Model
     public function expenses(): HasMany
     {
         return $this->hasMany(Expense::class);
+    }
+
+    /** Currency this organization is billed in by the central billing hub: USD, EUR or GBP (anything else, e.g. PKR/INR, is billed in USD). */
+    public function billingCurrency(): string
+    {
+        $currency = strtoupper((string) $this->currency);
+
+        return in_array($currency, ['USD', 'EUR', 'GBP'], true) ? $currency : 'USD';
     }
 
     public function brandColor(): string

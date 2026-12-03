@@ -10,6 +10,7 @@ return [
         'secret' => env('LICENSE_SERVER_SECRET'),
     ],
 
+    // DEPRECATED: direct PayPal subscriptions. Billing goes through the hub (license_server above).
     'paypal' => [
         'mode' => env('PAYPAL_MODE', 'sandbox'), // sandbox|live
         'client_id' => env('PAYPAL_CLIENT_ID'),

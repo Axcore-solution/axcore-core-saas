@@ -25,6 +25,7 @@ class CoreSaasServiceProvider extends ServiceProvider
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'core-saas');
         $this->loadTranslationsFrom(__DIR__.'/../lang', 'core-saas');
+        RateLimiter::for('axcore-billing-webhook', fn (Request $r) => Limit::perMinute(120)->by('bw|'.$r->ip()));
         $this->loadRoutesFrom(__DIR__.'/../routes/webhooks.php');
         $this->loadRoutesFrom(__DIR__.'/../routes/locale.php');
 

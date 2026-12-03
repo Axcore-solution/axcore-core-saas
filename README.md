@@ -124,3 +124,27 @@ $pay->refund($payment, 1000, 'Client cancelled');
 
 Apps may also rely on `OnlinePayment::refundable_cents()`, `amount()`, `isPaid()`. The core never knows what a
 payment is for: `payable` is just a polymorphic pointer the app sets and reads back in its listeners.
+
+## Subscription billing (central billing hub)
+
+Axcore's own SaaS subscriptions (monthly / yearly) are sold through the hub at `license.axcore.org`
+(Stripe card or PayPal, configured once in the hub's admin). The app never talks to Stripe/PayPal for its own
+plan; it only calls the hub, signed with the shared secret (`LICENSE_SERVER_SECRET`, URL `LICENSE_SERVER_URL`,
+default `https://license.axcore.org`). `PayPalSubscriptionService` and `/webhooks/paypal` are deprecated.
+
+```php
+$billing = app(\Axcore\CoreSaas\Services\LicenseBilling::class);
+$url = $billing->checkout($org, 'monthly', 'stripe');   // or 'yearly' / 'paypal'; currency = $org->billingCurrency()
+$state = $billing->status($org);                        // status none|active|past_due|cancelled, plan, provider, renews_at...
+$billing->sync($org);                                   // status() + write it to the PlanSubscription row
+$billing->cancel($org);                                 // cancels at period end
+```
+
+All calls throw `BillingException` (message safe to flash) when the hub is unreachable or not configured.
+Currencies are USD/EUR/GBP only (`Organization::billingCurrency()`; PKR/INR accounts are billed in USD);
+display prices with `Currencies::PRICES`. The hub pushes state changes to `POST /webhooks/license-billing`
+(route `webhooks.license-billing`; HMAC `X-Axcore-Signature` over the raw body, `ts` within 300 s, no CSRF),
+which updates the organization's `PlanSubscription`. Access rules (`PlanSubscription::isActive()`): active,
+past_due (grace), trialing before `trial_ends_at`, and cancelled until `renews_at` when cancelled at period end.
+Run `php artisan migrate` after updating (adds provider, currency, cancel_at_period_end, started_at).
+Flash messages live in the `core-saas::billing` translation group.
