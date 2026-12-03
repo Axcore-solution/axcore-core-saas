@@ -13,7 +13,7 @@ final class Currencies
         'EUR' => ['Euro', '€', '€', 2],
         'GBP' => ['Pound Sterling', '£', '£', 2],
         'PKR' => ['Pakistani Rupee', 'Rs', 'Rs', 0],
-        'INR' => ['Indian Rupee', '₹', 'Rs', 0],
+        'INR' => ['Indian Rupee', '₹', '₹', 0],
     ];
 
     /** Indicative list prices shown on the landing page: code => [monthly, yearly]. Subscriptions are billed in USD. */
