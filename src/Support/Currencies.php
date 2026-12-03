@@ -65,7 +65,7 @@ final class Currencies
         $abs = abs($amount);
 
         if (Locales::base($locale) === 'en') {
-            return $neg.$sym.(strlen($sym) > 1 || $sym === '₹' ? ' ' : '').number_format($abs, $decimals);
+            return $neg.$sym.(mb_strlen($sym) > 1 ? ' ' : '').number_format($abs, $decimals);
         }
 
         return $neg.number_format($abs, $decimals, ',', '.')."\u{00A0}".$sym;
