@@ -3,7 +3,7 @@
   $badge = ['open' => 'badge-warning', 'waiting' => 'badge-info', 'resolved' => 'badge-success', 'closed' => 'badge-neutral'];
   $when = fn ($d) => \Illuminate\Support\Carbon::parse($d)->locale(app()->getLocale())->diffForHumans();
 @endphp
-<div class="sup-thread" id="sup-thread" aria-live="polite" data-count="{{ count($messages) }}" data-status="{{ $ticket['status'] }}"
+<div class="sup-thread" id="sup-thread" aria-live="polite" data-messages="{{ count($messages) }}" data-status="{{ $ticket['status'] }}"
      data-badge="badge {{ $badge[$ticket['status']] ?? 'badge-neutral' }}" data-label="{{ __('core-saas::support.status_'.$ticket['status']) }}">
   @foreach ($messages as $m)
     @php

@@ -45,7 +45,7 @@
         if (!next || !now) return;
         delay = 5000;
         if ((next.dataset.status === 'closed') !== (now.dataset.status === 'closed')) return location.reload();
-        var more = +next.dataset.count > +now.dataset.count;
+        var more = +next.dataset.messages > +now.dataset.messages;
         if (!more && next.dataset.status === now.dataset.status) return;
         var badge = document.getElementById('sup-status');
         badge.className = next.dataset.badge; badge.textContent = next.dataset.label;
