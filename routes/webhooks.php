@@ -17,3 +17,9 @@ Route::middleware(['web', 'throttle:axcore-billing-webhook'])
     ->withoutMiddleware([ValidateCsrfToken::class, VerifyCsrfToken::class])
     ->post('/webhooks/license-billing', LicenseBillingWebhookController::class)
     ->name('webhooks.license-billing');
+
+// Support desk on license.axcore.org: "our team replied" -> the app e-mails the customer.
+Route::middleware(['web', 'throttle:axcore-billing-webhook'])
+    ->withoutMiddleware([ValidateCsrfToken::class, VerifyCsrfToken::class])
+    ->post('/webhooks/license-support', \Axcore\CoreSaas\Http\Controllers\LicenseSupportWebhookController::class)
+    ->name('webhooks.license-support');

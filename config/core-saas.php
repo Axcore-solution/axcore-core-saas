@@ -41,6 +41,11 @@ return [
         'settings_middleware' => null,
     ],
 
+    // New tickets and customer replies are e-mailed here.
+    'support' => [
+        'email' => env('SUPPORT_EMAIL', 'support@axcore.org'),
+    ],
+
     'branding' => [
         'footer' => 'Powered by Axcore Solutions',
     ],
