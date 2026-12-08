@@ -10,9 +10,9 @@
   .sup-msg p{white-space:pre-wrap;margin-top:4px}
   .sup-faq{border-bottom:1px solid var(--border)}
   .sup-faq:last-child{border-bottom:0}
-  .sup-faq summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600}
+  .sup-faq summary{cursor:pointer;min-height:48px;padding:10px 0;display:flex;align-items:center;font-weight:600}
   .sup-faq p{padding:0 0 14px;opacity:.85}
   summary.btn{list-style:none;cursor:pointer;min-height:44px}
   summary.btn::-webkit-details-marker{display:none}
-  .sup-msg + form textarea,#s-message,#s-reply{width:100%;min-height:110px;font-size:16px}
+  #s-message,#s-reply{display:block;width:100%;min-height:110px;font-size:16px;margin-bottom:12px}
 </style>

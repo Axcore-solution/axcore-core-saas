@@ -13,7 +13,7 @@
 <section class="card card-pad" data-animate style="--i:1">
   @foreach ($messages as $m)
     <div class="sup-msg {{ $m['author_type'] === 'agent' ? 'from-team' : '' }}">
-      <small>{{ $m['author_type'] === 'agent' ? __('core-saas::support.team', ['name' => $m['author_name']]) : $m['author_name'] }} · {{ $when($m['created_at']) }}</small>
+      <small>{{ $m['author_type'] !== 'agent' ? $m['author_name'] : ($m['author_name'] === 'Administrator' ? 'Axcore Solutions' : __('core-saas::support.team', ['name' => $m['author_name']])) }} · {{ $when($m['created_at']) }}</small>
       <p>{{ $m['body'] }}</p>
     </div>
   @endforeach
