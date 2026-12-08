@@ -74,7 +74,10 @@ class SupportController extends Controller
             return redirect()->route('support.index')->with('error', $e->getMessage());
         }
 
-        return view('core-saas::support.show', ['ticket' => $data['ticket'], 'messages' => $data['messages']]);
+        // the open ticket page asks again every few seconds and only needs the conversation
+        $view = request()->ajax() ? 'core-saas::support.thread' : 'core-saas::support.show';
+
+        return view($view, ['ticket' => $data['ticket'], 'messages' => $data['messages']]);
     }
 
     public function reply(int $ticket, Request $request, SupportDesk $desk): RedirectResponse
